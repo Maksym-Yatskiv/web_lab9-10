@@ -1,0 +1,47 @@
+<main class="container">
+  <section class="task-desc">
+    <h2>Завдання (варіант 21)</h2>
+    <p>
+    Отримати дійсний масив A [1..7, 1..7], перший рядок якого задається
+    формулою a1j = 2j + 3, другий рядок задається формулою a2j = j + 3 / (2 + j), а
+    кожен наступний рядок є сумою двох попередніх.
+    </p>
+  </section>
+
+  <section id="result" class="array-form">
+    <div class="result">
+        <label for="rows" >Кількість рядків: </label> <br>
+        <input #rows id="rows" type="text" name="rows" /> <br>
+    </div>
+
+    <div class="result">
+        <label for="columns" >Кількість стовпців: </label> <br>
+        <input #columns id="columns" type="text" name="columns" /> <br>
+    </div>
+  </section>
+
+  <section class="controls2">
+    <button id="resultBtn" (click)="generate(rows.value, columns.value)">Сгенерувати масив</button>
+  </section>
+
+  <section class="result">
+    <h3>Результат:</h3>
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th *ngFor="let _ of matrix[0]; let j = index">j={{ j + 1 }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of matrix">
+          <td *ngFor="let value of row">
+            {{ value | number:'1.2-2' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+

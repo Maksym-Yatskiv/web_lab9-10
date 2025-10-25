@@ -1,0 +1,68 @@
+<main class="container">
+  <section class="task-desc">
+    <h2>Завдання (варіант 9)</h2>
+    <p>
+    Базовий клас: Студент (поле: ім'я, середній бал s) <br>
+    Метод: Стипендія 3000 + 1000 ([s] -5) <br>
+    Нащадок: Магістр (поле - спеціальність) <br>
+    Зміни в нащадках: Збільшити стипендію на m грн. <br>
+    </p>
+  </section>
+
+  <section id="result" class="result">
+    <div class="classForms">
+      <fieldset >
+        <legend>Студент</legend>
+
+        <div>
+          <label for="name" >Ім'я:</label>
+          <input #studentName id="studentName" type="text" name="name" /> <br>
+        </div>
+
+        <div>
+          <label for="avgMark">Середній бал:</label>
+          <input #studentAvgMark id="studentAvgMark" type="number" name="avgMark" />
+        </div>
+        <div id="resStudent">
+          {{studentResult}}
+        </div>
+
+      </fieldset>
+
+      <fieldset >
+        <legend>Магістр</legend>
+        <div>
+          <label for="name" >Ім'я:</label>
+          <input #masterName id="masterName" type="text" name="name" /> <br>
+        </div>
+
+        <div>
+          <label for="avgMark">Середній бал:</label>
+          <input #masterAvgMark id="masterAvgMark" type="number" name="avgMark" />
+        </div>
+
+        <div>
+          <label for="specialty" >Спеціальність:</label>
+          <input #specialty id="specialty" type="text" name="specialty" /> <br>
+        </div>
+
+        <div>
+          <label for="incrScholarship" >Збільшення стипендії:</label>
+          <input #incrScholarship id="incrScholarship" type="number" name="incrScholarship" /> <br>
+        </div>
+
+        <div id="resMaster">
+          {{masterResult}}
+        </div>
+      </fieldset>
+    </div>
+    <section class="controls">
+      <button id="resultBtn"
+        (click)="onResult(studentName.value, studentAvgMark.value, masterName.value, masterAvgMark.value, specialty.value, incrScholarship.value)"
+      >
+        Вивести результат
+      </button>
+    </section>
+  </section>
+</main>
+

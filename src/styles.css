@@ -1,1 +1,263 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --muted: #666;
+  --accent: #2b8aef;
+  --warning: #ffd54d;
+  --danger: #ff8a80;
+  --ok: #b9f6ca;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #222;
+  line-height: 1.4;
+  padding: 0;
+}
+
+.header {
+  background: #eef6ff;
+  padding: 18px;
+  border-bottom: 1px solid #e6eef9;
+}
+.header h1 { margin: 0 0 6px; font-size: 1.2rem; }
+.header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.container {
+  max-width: 900px;
+  margin: 18px auto;
+  padding: 12px;
+}
+
+.task-desc, .result {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(30,40,70,0.04);
+}
+
+.result {
+  margin-bottom: 50px;
+}
+
+.controls2 {
+  margin: 20px;
+}
+
+.controls {
+  display:flex;
+  justify-content: center;
+  align-items:center;
+}
+
+#resultBtn{
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.output { display:flex; flex-direction:column; gap:10px; }
+
+
+.lab-selection {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-around;
+    list-style-type: none;
+    padding: 0 50px;
+    margin: 30px 0px;
+}
+
+.lab-selection a {
+    text-decoration: none;
+    color: #000;
+    &.active,
+    &:hover {
+      border-bottom: 3px solid #1488aa;
+    }
+}
+
+.lab-selection li{
+  display: inline-block;
+  border-bottom: 2px solid transparent;
+  transition: transform .12s ease, border-color .12s ease;
+  padding-bottom: 4px;
+}
+
+
+.lab-selection li:hover {
+    transform: translateY(-4px);
+}
+
+
+
+
+.classForms {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 20px 0;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .classForms {
+    grid-template-columns: 1fr;
+    margin: 12px 0;
+  }
+}
+
+.classForms fieldset {
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,252,0.98));
+  border: 1px solid rgba(40,60,100,0.06);
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(30,40,70,0.04);
+  min-width: 0;
+}
+
+
+.classForms legend {
+  padding: 0 10px;
+  font-weight: 700;
+  color: #123b6f;
+  font-size: 1rem;
+}
+
+@media (max-width: 520px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .form-row label {
+    margin-bottom: 4px;
+  }
+}
+
+.classForms label {
+  display: inline-block;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.classForms input[type="text"],
+.classForms input[type="number"],
+.classForms input[type="email"],
+.classForms select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(40,60,100,0.08);
+  background: #fbfdff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: box-shadow .18s ease, border-color .12s ease, transform .08s;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.02);
+}
+
+.classForms input:focus,
+.classForms select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(43,138,239,0.14);
+  transform: translateY(-1px);
+}
+
+#resStudent, #resMaster {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(240,248,255,0.6), rgba(250,254,255,0.6));
+  border: 1px dashed rgba(40,60,100,0.04);
+  color: #123b6f;
+  font-weight: 600;
+  min-height: 36px;
+}
+
+#resultBtn{
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow: 0 8px 22px rgba(43,138,239,0.14);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.array-form {
+  width: 40%;
+}
+
+.array-form label {
+  display: inline-block;
+  font-size: 0.95rem;
+}
+
+.array-form > .result {
+  margin-bottom: 0px;
+}
+
+.array-form input[type="text"],
+.array-form input[type="number"],
+.array-form input[type="email"],
+.array-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(40,60,100,0.08);
+  background: #fbfdff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: box-shadow .18s ease, border-color .12s ease, transform .08s;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.02);
+}
+
+.array-form input:focus,
+.array-form select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(43,138,239,0.14);
+  transform: translateY(-1px);
+}
+
+#resultBtn:hover { transform: translateY(-4px); }
+
+#resultBtn:active { transform: translateY(1px); box-shadow: 0 6px 12px rgba(43,138,239,0.12); }
+
+.classForms input { min-width: 0; }
+
+.classForms div { width: 100%; margin-bottom: 15px; }
+
+.classForms fieldset { will-change: transform, opacity; transition: transform .18s ease, opacity .18s ease; }
+.classForms fieldset:hover { transform: translateY(-4px); }
+
+
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 8px 10px;
+  border: 1px solid rgba(0,0,0,0.06);
+  min-width: 70px;
+}
+
+.matrix-table th {
+  background: rgba(43,138,239,0.06);
+  font-weight: 700;
+}
